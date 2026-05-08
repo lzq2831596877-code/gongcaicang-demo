@@ -242,6 +242,37 @@
       color: #8b949e;
     }
 
+    .refresh-products-btn {
+      border: 0;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: #fff2df;
+      color: #8a4f1f;
+      font-size: 12px;
+      font-weight: 950;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(31, 41, 51, 0.04);
+    }
+
+    .refresh-products-btn:active {
+      transform: scale(0.96);
+    }
+
+    .home-load-more-note {
+      margin: 14px auto 0;
+      min-height: 34px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #8b949e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      border: 1px dashed rgba(138, 79, 31, 0.16);
+    }
+
     .channel-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1170,6 +1201,12 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       font-size: 12px;
       font-weight: 850;
+      cursor: pointer;
+    }
+
+    .owner-tags span:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     .owner-section {
@@ -2598,7 +2635,7 @@
       cursor: pointer;
     }
 
-    /* 生产企业服务页 */
+    /* 工厂企业服务页 */
     .factory-page {
       background: #f4f4f5;
       padding-bottom: 42px;
@@ -4910,7 +4947,7 @@
 
           <div class="channel-card" data-open="factoryPage">
             <div class="channel-icon">🏭</div>
-            <div class="channel-name">生产企业</div>
+            <div class="channel-name">工厂企业</div>
           </div>
         </div>
       </section>
@@ -4949,52 +4986,13 @@
           <div class="category-pill" data-home-category="tools">工具耗材</div>
         </div>
 
-        <div class="product-grid" id="homeProductGrid">
-          <div class="product-card">
-            <div class="product-img">💡</div>
-            <div class="product-name">LED节能灯泡</div>
-            <div class="product-desc">出租屋、家庭、工厂宿舍常用照明更换</div>
-            <div class="product-bottom">
-              <div class="price"><small>¥</small>9.9</div>
-              <div class="service-tag">可上门换</div>
-            </div>
-          </div>
-
-          <div class="product-card">
-            <div class="product-img">🚿</div>
-            <div class="product-name">不锈钢水龙头</div>
-            <div class="product-desc">厨房、阳台、出租房洗手池通用</div>
-            <div class="product-bottom">
-              <div class="price"><small>¥</small>29</div>
-              <div class="service-tag">安装服务</div>
-            </div>
-          </div>
-
-          <div class="product-card">
-            <div class="product-img">🔌</div>
-            <div class="product-name">五孔插座面板</div>
-            <div class="product-desc">家庭改造、出租屋翻新常备电工件</div>
-            <div class="product-bottom">
-              <div class="price"><small>¥</small>12.8</div>
-              <div class="service-tag">电工更换</div>
-            </div>
-          </div>
-
-          <div class="product-card">
-            <div class="product-img">🔐</div>
-            <div class="product-name">室内门锁套装</div>
-            <div class="product-desc">卧室门、出租房门锁维修与更换</div>
-            <div class="product-bottom">
-              <div class="price"><small>¥</small>45</div>
-              <div class="service-tag">可预约</div>
-            </div>
-          </div>
-        </div>
+        <div class="product-grid" id="homeProductGrid"></div>
+        <div class="home-load-more-note" id="homeLoadMoreNote">继续下滑，加载更多五金产品</div>
       </section>
 
       <section class="service-strip">
         <h3>商品买错不会装？可以直接预约师傅</h3>
-        <p>围绕公寓房东、业主用户、生产企业，提供灯具更换、管道疏通、门锁维修、水电小修等服务。</p>
+        <p>围绕公寓房东、业主用户、工厂企业，提供灯具更换、管道疏通、门锁维修、水电小修等服务。</p>
       </section>
 
       <div class="bottom-kefu">💬 客服号 / 快速咨询</div>
@@ -5289,59 +5287,18 @@
           <h1>家庭服务诊断台</h1>
           <p>水电小修、家电维修、轻家政清洁，一个入口解决家里常见问题。先确认问题，再匹配师傅或服务人员。</p>
           <div class="owner-tags">
-            <span>水电维修</span>
-            <span>家电维修</span>
-            <span>轻家政</span>
+            <span data-owner-service="electric">水电维修</span>
+            <span data-owner-service="appliance">家电维修</span>
+            <span data-housekeep-service="lightClean">轻家政</span>
           </div>
         </section>
 
         <section class="owner-section">
           <div class="owner-section-head">
             <h2>每日好物推荐</h2>
-            <span>按业主家庭精准推送</span>
+            <button class="refresh-products-btn" data-refresh-owner-products>换一批</button>
           </div>
-          <div class="daily-goods-grid">
-            <div class="daily-good-card" data-owner-product="0">
-              <div class="daily-good-icon">🧻</div>
-              <div class="daily-good-name">品质纸巾</div>
-              <div class="daily-good-tag">家庭日用</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="1">
-              <div class="daily-good-icon">🗑️</div>
-              <div class="daily-good-name">加厚垃圾袋</div>
-              <div class="daily-good-tag">日常消耗</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="2">
-              <div class="daily-good-icon">💧</div>
-              <div class="daily-good-name">桶装水</div>
-              <div class="daily-good-tag">送水到家</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="3">
-              <div class="daily-good-icon">⚡</div>
-              <div class="daily-good-name">电蚊拍</div>
-              <div class="daily-good-tag">夏季好物</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="4">
-              <div class="daily-good-icon">🦟</div>
-              <div class="daily-good-name">电蚊香液</div>
-              <div class="daily-good-tag">家用驱蚊</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="5">
-              <div class="daily-good-icon">🌬️</div>
-              <div class="daily-good-name">循环风扇</div>
-              <div class="daily-good-tag">耐用品</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="6">
-              <div class="daily-good-icon">🔌</div>
-              <div class="daily-good-name">公牛插座</div>
-              <div class="daily-good-tag">大品牌</div>
-            </div>
-            <div class="daily-good-card" data-owner-product="7">
-              <div class="daily-good-icon">💡</div>
-              <div class="daily-good-name">欧普灯泡</div>
-              <div class="daily-good-tag">耐用照明</div>
-            </div>
-          </div>
+          <div class="daily-goods-grid" id="ownerDailyGoodsGrid"></div>
         </section>
 
         <section class="owner-section">
@@ -5595,11 +5552,11 @@
       <div class="bottom-kefu">💬 客服号 / 快速咨询</div>
     </section>
 
-    <!-- 生产企业独立页 -->
+    <!-- 工厂企业独立页 -->
     <section class="page factory-page has-bottom-kefu" id="factoryPage">
       <header class="mall-nav">
         <div class="back-btn" data-back>‹</div>
-        <div class="mall-title">生产企业</div>
+        <div class="mall-title">工厂企业</div>
         <div class="mini-program-menu">••• <span class="circle-menu"></span></div>
       </header>
 
@@ -5640,58 +5597,9 @@
         <section class="factory-section">
           <div class="factory-section-head">
             <h2>企业耗材补给站</h2>
-            <span>按企业场景精准推送</span>
+            <button class="refresh-products-btn" data-refresh-enterprise-products>换一批</button>
           </div>
-          <div class="enterprise-supply-grid">
-            <div class="enterprise-supply-card" data-enterprise-product="0">
-              <div class="enterprise-supply-icon">🔧</div>
-              <div class="enterprise-supply-name">活动扳手</div>
-              <div class="enterprise-supply-meta">维修班组、仓库、宿舍常备工具</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥29</span><span class="enterprise-supply-tag">工具常备</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="1">
-              <div class="enterprise-supply-icon">🪛</div>
-              <div class="enterprise-supply-name">电钻套装</div>
-              <div class="enterprise-supply-meta">安装、打孔、宿舍维修高频使用</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥168</span><span class="enterprise-supply-tag">批量采购</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="2">
-              <div class="enterprise-supply-icon">🔩</div>
-              <div class="enterprise-supply-name">钻头套装</div>
-              <div class="enterprise-supply-meta">电钻配套易损件，适合仓库备货</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥36</span><span class="enterprise-supply-tag">易损件</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="3">
-              <div class="enterprise-supply-icon">💡</div>
-              <div class="enterprise-supply-name">LED工矿灯</div>
-              <div class="enterprise-supply-meta">车间、仓库、厂区照明更换</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥89</span><span class="enterprise-supply-tag">照明备货</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="4">
-              <div class="enterprise-supply-icon">⚙️</div>
-              <div class="enterprise-supply-name">角磨机磨片</div>
-              <div class="enterprise-supply-meta">打磨、修边、金属表面处理常用</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥2.8</span><span class="enterprise-supply-tag">高频消耗</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="5">
-              <div class="enterprise-supply-icon">🪚</div>
-              <div class="enterprise-supply-name">切割片</div>
-              <div class="enterprise-supply-meta">车间维修、管材切割、临时加工</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥3.5</span><span class="enterprise-supply-tag">安全库存</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="6">
-              <div class="enterprise-supply-icon">🧤</div>
-              <div class="enterprise-supply-name">劳保手套</div>
-              <div class="enterprise-supply-meta">车间、仓库、搬运和维修消耗品</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥18</span><span class="enterprise-supply-tag">劳保补给</span></div>
-            </div>
-            <div class="enterprise-supply-card" data-enterprise-product="7">
-              <div class="enterprise-supply-icon">〰️</div>
-              <div class="enterprise-supply-name">扎带胶带组合</div>
-              <div class="enterprise-supply-meta">线束整理、仓库打包、现场固定</div>
-              <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥19.9</span><span class="enterprise-supply-tag">后勤常用</span></div>
-            </div>
-          </div>
+          <div class="enterprise-supply-grid" id="enterpriseSupplyGrid"></div>
         </section>
 
         <section class="factory-section">
@@ -5987,8 +5895,12 @@
     const enterpriseRepairTitle = document.getElementById('enterpriseRepairTitle');
     const cartContent = document.getElementById('cartContent');
     const cartToast = document.getElementById('cartToast');
+    const homePage = document.getElementById('homePage');
     const homeProductGrid = document.getElementById('homeProductGrid');
+    const homeLoadMoreNote = document.getElementById('homeLoadMoreNote');
     const homeCategoryScroll = document.getElementById('homeCategoryScroll');
+    const ownerDailyGoodsGrid = document.getElementById('ownerDailyGoodsGrid');
+    const enterpriseSupplyGrid = document.getElementById('enterpriseSupplyGrid');
     const productDetailContent = document.getElementById('productDetailContent');
     const myProductGrid = document.getElementById('myProductGrid');
     const myFunctionTitle = document.getElementById('myFunctionTitle');
@@ -6044,9 +5956,65 @@
       ]
     };
 
-    function renderHomeProducts(categoryKey = 'all') {
-      const products = homeProductData[categoryKey] || homeProductData.all;
-      homeProductGrid.innerHTML = products.map((product, index) => `
+    const homeExtraProductData = {
+      electric: [
+        { icon: '🧯', name: '应急照明灯', desc: '楼道、仓库、出租屋安全备用照明', price: '58', tag: '安全常备' },
+        { icon: '🔋', name: 'LED驱动电源', desc: '吸顶灯、面板灯维修常用替换件', price: '18.8', tag: '维修配件' },
+        { icon: '🧵', name: '绝缘胶布', desc: '电工维修、线头保护、临时固定常用', price: '4.9', tag: '高频消耗' },
+        { icon: '📦', name: '配电箱面盖', desc: '出租屋、公寓、办公室电箱整备', price: '26', tag: '需确认' }
+      ],
+      plumbing: [
+        { icon: '🚽', name: '马桶进水阀', desc: '马桶水箱维修、漏水处理常用件', price: '28', tag: '快修件' },
+        { icon: '🧼', name: '洗衣机地漏', desc: '阳台排水、防臭、防返水常用配件', price: '22', tag: '阳台常用' },
+        { icon: '🔗', name: '不锈钢编织软管', desc: '水龙头、热水器、马桶连接件', price: '16.8', tag: '防漏更换' },
+        { icon: '🪣', name: '生料带组合', desc: '水管连接、防漏安装基础耗材', price: '3.9', tag: '安装耗材' }
+      ],
+      lock: [
+        { icon: '🚪', name: '闭门器', desc: '办公室、公寓公共门自动回弹配件', price: '68', tag: '公共区域' },
+        { icon: '🔒', name: '挂锁', desc: '仓库、柜门、临时门禁常用锁具', price: '15.8', tag: '安全常备' },
+        { icon: '🪟', name: '窗户月牙锁', desc: '铝合金窗、出租屋窗户维修常用', price: '9.9', tag: '窗户五金' },
+        { icon: '🧲', name: '柜门磁吸', desc: '柜门松动、门板闭合不严小修件', price: '6.8', tag: '家具五金' }
+      ],
+      tools: [
+        { icon: '🪛', name: '十字螺丝刀', desc: '家庭、公寓、工厂宿舍基础维修工具', price: '8.8', tag: '工具常备' },
+        { icon: '📏', name: '卷尺', desc: '安装、测量、装修前确认尺寸常用', price: '12.8', tag: '测量工具' },
+        { icon: '🔨', name: '羊角锤', desc: '家具安装、墙面小修、五金施工常用', price: '22', tag: '工具常备' },
+        { icon: '🧤', name: '劳保手套', desc: '搬运、维修、清洁和工厂后勤消耗品', price: '18', tag: '高频消耗' }
+      ]
+    };
+
+    let homeProductState = {
+      categoryKey: 'all',
+      visibleCount: 8,
+      loading: false
+    };
+
+    function getHomeFeedSource(categoryKey = 'all') {
+      if (categoryKey === 'all') {
+        const merged = ['electric', 'plumbing', 'lock', 'tools'].flatMap(key => [
+          ...(homeProductData[key] || []),
+          ...(homeExtraProductData[key] || [])
+        ]);
+        return [...homeProductData.all, ...merged];
+      }
+      return [
+        ...(homeProductData[categoryKey] || homeProductData.all),
+        ...(homeExtraProductData[categoryKey] || [])
+      ];
+    }
+
+    function renderHomeProducts(categoryKey = 'all', reset = true) {
+      const source = getHomeFeedSource(categoryKey);
+      if (reset || homeProductState.categoryKey !== categoryKey) {
+        homeProductState.categoryKey = categoryKey;
+        homeProductState.visibleCount = Math.min(8, source.length);
+      }
+      const displayProducts = Array.from({ length: homeProductState.visibleCount }, (_, displayIndex) => {
+        const base = source[displayIndex % source.length];
+        const cycle = Math.floor(displayIndex / source.length);
+        return cycle === 0 ? base : { ...base, tag: `${base.tag} · ${cycle + 1}批` };
+      });
+      homeProductGrid.innerHTML = displayProducts.map((product, index) => `
         <div class="product-card" data-home-product="${categoryKey}:${index}">
           <div class="product-img">${product.icon}</div>
           <div class="product-name">${product.name}</div>
@@ -6057,6 +6025,19 @@
           </div>
         </div>
       `).join('');
+      if (homeLoadMoreNote) homeLoadMoreNote.textContent = '继续下滑，加载更多五金产品';
+    }
+
+    function loadMoreHomeProducts() {
+      if (homeProductState.loading) return;
+      homeProductState.loading = true;
+      const source = getHomeFeedSource(homeProductState.categoryKey);
+      homeProductState.visibleCount += 6;
+      if (homeLoadMoreNote) homeLoadMoreNote.textContent = '正在加载更多商品...';
+      setTimeout(() => {
+        renderHomeProducts(homeProductState.categoryKey, false);
+        homeProductState.loading = false;
+      }, 180);
     }
 
     const productDetailState = {
@@ -6084,8 +6065,8 @@
     }
 
     function getHomeProduct(categoryKey, index) {
-      const list = homeProductData[categoryKey] || homeProductData.all;
-      return createProductDetail(list[index], '首页五金产品');
+      const list = getHomeFeedSource(categoryKey);
+      return createProductDetail(list[index % list.length], '首页五金产品');
     }
 
     function getMallProduct(categoryKey, sectionIndex, itemIndex) {
@@ -6210,7 +6191,12 @@
       if (!pill) return;
       homeCategoryScroll.querySelectorAll('.category-pill').forEach(item => item.classList.remove('active'));
       pill.classList.add('active');
-      renderHomeProducts(pill.dataset.homeCategory);
+      renderHomeProducts(pill.dataset.homeCategory, true);
+    });
+
+    homePage.addEventListener('scroll', () => {
+      const nearBottom = homePage.scrollTop + homePage.clientHeight >= homePage.scrollHeight - 120;
+      if (nearBottom) loadMoreHomeProducts();
     });
 
     const ownerDailyProductData = [
@@ -6223,6 +6209,40 @@
       { icon: '🔌', name: '公牛插座排插', desc: '适合业主家庭长期使用，强调安全、耐用和品牌信任度。', price: '49', tag: '大品牌', specs: [['适用场景', '客厅 / 卧室 / 书房'], ['推荐理由', '品牌耐用，适合自住房'], ['服务支持', '可咨询规格和孔位'], ['更新机制', '品牌好物推荐']] },
       { icon: '💡', name: '欧普 LED 灯泡', desc: '适合业主家庭照明更换，品牌辨识度高，耐用性和亮度表现更稳定。', price: '19.9', tag: '耐用照明', specs: [['适用场景', '家庭照明 / 卧室客厅'], ['推荐理由', '品牌照明，更适合自住房'], ['服务支持', '可咨询是否需要上门更换'], ['更新机制', '品牌好物推荐']] }
     ];
+
+    const ownerDailyExtraProductData = [
+      { icon: '🧴', name: '洗手液补充装', desc: '厨房、卫生间、玄关高频使用，适合家庭日常囤货。', price: '16.9', tag: '清洁日用', specs: [['适用场景', '厨房 / 卫生间 / 玄关'], ['推荐理由', '家庭高频消耗'], ['配送方式', '同城配送 / 到店自提'], ['更新机制', '换一批推荐']] },
+      { icon: '🧽', name: '百洁布组合', desc: '厨房台面、灶台、洗手池日常清洁常用。', price: '9.9', tag: '厨房清洁', specs: [['适用场景', '厨房 / 卫生间'], ['推荐理由', '轻家政搭配商品'], ['配送方式', '同城配送 / 到店自提'], ['更新机制', '换一批推荐']] },
+      { icon: '🪠', name: '家用疏通器', desc: '地漏、马桶、厨房下水堵塞时的家庭应急工具。', price: '19.9', tag: '家庭应急', specs: [['适用场景', '厨房 / 卫生间 / 阳台'], ['推荐理由', '小问题可先自助处理'], ['服务支持', '严重堵塞可联系客服'], ['更新机制', '维修联动推荐']] },
+      { icon: '🔐', name: '室内门锁套装', desc: '卧室门、卫生间门、储物间门锁维修替换。', price: '45', tag: '可预约安装', specs: [['适用场景', '卧室门 / 卫生间门'], ['推荐理由', '家庭门锁高频小修'], ['服务支持', '可预约师傅'], ['更新机制', '维修联动推荐']] },
+      { icon: '🧰', name: '家用工具箱', desc: '螺丝刀、扳手、钳子等家庭基础维修工具。', price: '59', tag: '家庭常备', specs: [['适用场景', '家庭 / 公寓'], ['推荐理由', '小修小换必备'], ['服务支持', '不会使用可联系客服'], ['更新机制', '换一批推荐']] },
+      { icon: '🚿', name: '花洒喷头', desc: '卫生间花洒堵塞、出水不均时可直接替换。', price: '26', tag: '卫浴常用', specs: [['适用场景', '卫生间 / 出租屋'], ['推荐理由', '安装简单，复购频率高'], ['服务支持', '可咨询安装'], ['更新机制', '卫浴维修推荐']] },
+      { icon: '🧻', name: '厨房湿巾', desc: '油污台面、灶台和餐桌日常快速清洁。', price: '18.9', tag: '厨房好物', specs: [['适用场景', '厨房 / 餐厅'], ['推荐理由', '清洁消耗品'], ['配送方式', '同城配送 / 到店自提'], ['更新机制', '换一批推荐']] },
+      { icon: '🪣', name: '地板清洁片', desc: '适合拖地、日常保洁和轻家政服务后补货。', price: '15.9', tag: '保洁搭配', specs: [['适用场景', '客厅 / 卧室 / 阳台'], ['推荐理由', '保洁服务关联商品'], ['配送方式', '同城配送 / 到店自提'], ['更新机制', '保洁联动推荐']] }
+    ];
+
+    let ownerDailyOffset = 0;
+    let currentOwnerDailyProducts = [];
+
+    function renderOwnerDailyGoods() {
+      if (!ownerDailyGoodsGrid) return;
+      const source = [...ownerDailyProductData, ...ownerDailyExtraProductData];
+      currentOwnerDailyProducts = Array.from({ length: 8 }, (_, index) => source[(ownerDailyOffset + index) % source.length]);
+      ownerDailyGoodsGrid.innerHTML = currentOwnerDailyProducts.map((product, index) => `
+        <div class="daily-good-card" data-owner-product="${index}">
+          <div class="daily-good-icon">${product.icon}</div>
+          <div class="daily-good-name">${product.name.replace('组合', '')}</div>
+          <div class="daily-good-tag">${product.tag}</div>
+        </div>
+      `).join('');
+    }
+
+    function refreshOwnerDailyGoods() {
+      const sourceLength = ownerDailyProductData.length + ownerDailyExtraProductData.length;
+      ownerDailyOffset = (ownerDailyOffset + 4) % sourceLength;
+      renderOwnerDailyGoods();
+      showCartToast('已刷新业主好物');
+    }
 
     const myRecommendProductData = [
       { icon: '💡', name: 'LED节能灯泡', desc: '家庭、公寓、宿舍高频复购照明件', price: '9.9', tag: '常买复购', specs: [['适用场景', '家庭 / 公寓 / 宿舍'], ['推荐理由', '高频更换，适合常备'], ['服务支持', '可咨询是否上门更换'], ['页面来源', '我的页面推荐']] },
@@ -6262,6 +6282,41 @@
       { icon: '🧤', name: '劳保手套', desc: '车间、仓库、搬运和维修高频消耗品，适合企业长期补给。', price: '18', tag: '劳保补给', specs: [['适用部门', '车间 / 仓库 / 后勤'], ['采购属性', '高频消耗，适合批量采购'], ['企业支持', '可开发票 / 月结'], ['库存建议', '按员工人数设置安全库存']] },
       { icon: '〰️', name: '扎带胶带组合', desc: '线束整理、仓库打包、现场固定常用，适合企业后勤常备。', price: '19.9', tag: '后勤常用', specs: [['适用部门', '仓库 / 后勤 / 维修班组'], ['采购属性', '日常消耗，低价高频'], ['企业支持', '可与耗材包组合采购'], ['库存建议', '仓库常备 5-10 组']] }
     ];
+
+    const enterpriseSupplyExtraProductData = [
+      { icon: '🧰', name: '电工工具包', desc: '适合企业后勤维修班组，覆盖插座、灯具、线槽等基础维修。', price: '89', tag: '班组常备', specs: [['适用部门', '后勤维修 / 行政'], ['采购属性', '工具资产，建议登记'], ['企业支持', '可开发票 / 月结'], ['库存建议', '每个厂区至少 1 套']] },
+      { icon: '🧯', name: '应急照明灯', desc: '车间、仓库、宿舍通道停电应急和安全巡查常备。', price: '58', tag: '安全常备', specs: [['适用部门', '车间 / 仓库 / 宿舍'], ['采购属性', '安全常备'], ['企业支持', '支持批量采购'], ['库存建议', '按区域设置安全库存']] },
+      { icon: '📏', name: '卷尺批量装', desc: '仓库、安装、维修和现场测量高频使用。', price: '12.8', tag: '测量工具', specs: [['适用部门', '仓库 / 维修班组'], ['采购属性', '低价高频工具'], ['企业支持', '可批量采购'], ['库存建议', '按班组人数配置']] },
+      { icon: '🧴', name: '工业玻璃胶', desc: '卫生间、饭堂、宿舍和门窗缝隙封边维修常用。', price: '18', tag: '封边维修', specs: [['适用部门', '后勤 / 宿舍 / 饭堂'], ['采购属性', '维修耗材'], ['企业支持', '可与维修工单联动'], ['库存建议', '常备 5-10 支']] },
+      { icon: '🔌', name: '插座面板批量包', desc: '办公室、宿舍、仓库插座老化统一更换。', price: '128', tag: '批量整备', specs: [['适用部门', '宿舍 / 办公室 / 仓库'], ['采购属性', '批量更换'], ['企业支持', '可安排电工上门'], ['库存建议', '按房间或工位设置']] },
+      { icon: '🧹', name: '大号垃圾袋', desc: '车间、仓库、饭堂、办公室清洁高频消耗品。', price: '22', tag: '清洁耗材', specs: [['适用部门', '仓库 / 饭堂 / 后勤'], ['采购属性', '高频消耗'], ['企业支持', '可月度补货'], ['库存建议', '低于 2 卷提醒补货']] },
+      { icon: '🚪', name: '宿舍门锁批量包', desc: '员工宿舍退住整备、门锁损坏统一更换。', price: '199', tag: '宿舍维护', specs: [['适用部门', '宿舍管理 / 后勤'], ['采购属性', '批量维修件'], ['企业支持', '可安排师傅'], ['库存建议', '按宿舍数量备货']] },
+      { icon: '🪜', name: '折叠人字梯', desc: '换灯、仓库取货、办公室维修常用工具。', price: '158', tag: '后勤工具', specs: [['适用部门', '后勤 / 仓库 / 办公室'], ['采购属性', '工具资产'], ['企业支持', '支持开票'], ['库存建议', '每个区域至少 1 把']] }
+    ];
+
+    let enterpriseSupplyOffset = 0;
+    let currentEnterpriseSupplyProducts = [];
+
+    function renderEnterpriseSupplyProducts() {
+      if (!enterpriseSupplyGrid) return;
+      const source = [...enterpriseSupplyProductData, ...enterpriseSupplyExtraProductData];
+      currentEnterpriseSupplyProducts = Array.from({ length: 8 }, (_, index) => source[(enterpriseSupplyOffset + index) % source.length]);
+      enterpriseSupplyGrid.innerHTML = currentEnterpriseSupplyProducts.map((product, index) => `
+        <div class="enterprise-supply-card" data-enterprise-product="${index}">
+          <div class="enterprise-supply-icon">${product.icon}</div>
+          <div class="enterprise-supply-name">${product.name}</div>
+          <div class="enterprise-supply-meta">${product.desc}</div>
+          <div class="enterprise-supply-bottom"><span class="enterprise-supply-price">¥${product.price}</span><span class="enterprise-supply-tag">${product.tag}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function refreshEnterpriseSupplyProducts() {
+      const sourceLength = enterpriseSupplyProductData.length + enterpriseSupplyExtraProductData.length;
+      enterpriseSupplyOffset = (enterpriseSupplyOffset + 4) % sourceLength;
+      renderEnterpriseSupplyProducts();
+      showCartToast('已刷新工厂企业耗材');
+    }
 
     const renoCaseData = {
       singleRoom: {
@@ -7032,8 +7087,23 @@
     document.addEventListener('click', event => {
       const enterpriseProductCard = event.target.closest('[data-enterprise-product]');
       if (enterpriseProductCard) {
-        const product = enterpriseSupplyProductData[Number(enterpriseProductCard.dataset.enterpriseProduct)];
-        openProductDetail(createProductDetail(product, '企业耗材补给站'), 'factoryPage');
+        const productIndex = Number(enterpriseProductCard.dataset.enterpriseProduct);
+        const product = enterpriseProductCard.classList.contains('enterprise-supply-card')
+          ? currentEnterpriseSupplyProducts[productIndex]
+          : enterpriseSupplyProductData[productIndex];
+        openProductDetail(createProductDetail(product, '工厂企业耗材补给站'), 'factoryPage');
+        return;
+      }
+
+      const ownerRefreshButton = event.target.closest('[data-refresh-owner-products]');
+      if (ownerRefreshButton) {
+        refreshOwnerDailyGoods();
+        return;
+      }
+
+      const enterpriseRefreshButton = event.target.closest('[data-refresh-enterprise-products]');
+      if (enterpriseRefreshButton) {
+        refreshEnterpriseSupplyProducts();
         return;
       }
 
@@ -7119,7 +7189,7 @@
 
       const ownerProductCard = event.target.closest('[data-owner-product]');
       if (ownerProductCard) {
-        const product = ownerDailyProductData[Number(ownerProductCard.dataset.ownerProduct)];
+        const product = currentOwnerDailyProducts[Number(ownerProductCard.dataset.ownerProduct)];
         openProductDetail(createProductDetail(product, '业主每日好物推荐'), 'ownerPage');
         return;
       }
@@ -7204,7 +7274,7 @@
         cards: [
           { title: '家庭地址', desc: '用于业主维修、轻家政保洁、五金商品配送。', tags: ['家庭维修', '保洁上门', '商品配送'], actionText: '进入业主服务', action: "showPage('ownerPage')" },
           { title: '公寓 / 出租屋地址', desc: '用于翻新案例、退租整备、维修师傅上门和材料配送。', tags: ['公寓翻新', '退租整备', '房东服务'], actionText: '进入公寓出租屋', action: "showPage('apartmentPage')" },
-          { title: '企业厂区地址', desc: '用于企业耗材配送、报修工单、月度维保和对账。', tags: ['企业报修', '耗材配送', '月度维保'], actionText: '进入生产企业', action: "showPage('factoryPage')" }
+          { title: '企业厂区地址', desc: '用于企业耗材配送、报修工单、月度维保和对账。', tags: ['企业报修', '耗材配送', '月度维保'], actionText: '进入工厂企业', action: "showPage('factoryPage')" }
         ]
       },
       reviews: {
@@ -7916,7 +7986,7 @@
       },
       '企业服务客服': {
         title: '企业服务客服',
-        desc: '用于生产企业耗材采购、厂区小修、宿舍维护、月度维保等需求沟通。',
+        desc: '用于工厂企业耗材采购、厂区小修、宿舍维护、月度维保等需求沟通。',
         wechat: 'GCC-BIZ-KF01',
         phone: '138-0000-0003'
       }
@@ -8610,6 +8680,8 @@
     }
 
     renderHomeProducts('all');
+    renderOwnerDailyGoods();
+    renderEnterpriseSupplyProducts();
     renderMyProducts();
     renderCategory('commonLight');
     phoneShell.classList.add('tabbar-visible');
